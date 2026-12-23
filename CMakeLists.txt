@@ -180,8 +180,10 @@ if(NOT TARGET ckl)
     CUDA::cuda_driver 
     CUDA::nvrtc
     spdlog::spdlog)
+  # Fix for CUDA 13+: CUDAToolkit_INCLUDE_DIRS can contain multiple directories.
+  list(GET CUDAToolkit_INCLUDE_DIRS 0 CKL_PRIMARY_INCLUDE_DIR)
   target_compile_definitions(ckl PRIVATE 
-    CKL_NVCC_INCLUDE_DIR=${CUDAToolkit_INCLUDE_DIRS})
+    CKL_NVCC_INCLUDE_DIR="${CKL_PRIMARY_INCLUDE_DIR}")
   
 else()
   # It is invalid to install a target twice, too.
